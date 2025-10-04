@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/context/Providers";
+import TopNav from "@/components/layout/TopNav";
 
 export const metadata: Metadata = {
   title: "Wingman - Your ultimate co-pilot in love",
@@ -16,7 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <Providers>{children}</Providers>
+        <Providers>
+          <TopNav />
+          <main className="container mx-auto p-10">{children}</main>
+        </Providers>
       </body>
     </html>
   );
