@@ -5,9 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { useForm } from "react-hook-form";
 
-type Props = {};
-
-function LoginForm({}: Props) {
+function LoginForm() {
   const {
     register,
     handleSubmit,
@@ -37,7 +35,7 @@ function LoginForm({}: Props) {
               variant={"bordered"}
               {...register("email")}
               isInvalid={!!errors.email}
-              errorMessage={errors.email?.message as string}
+              errorMessage={errors.email?.message}
             />
             <Input
               defaultValue=""
@@ -46,7 +44,7 @@ function LoginForm({}: Props) {
               variant={"bordered"}
               {...register("password")}
               isInvalid={!!errors.password}
-              errorMessage={errors.password?.message as string}
+              errorMessage={errors.password?.message}
             />
             <Button
               className=""
