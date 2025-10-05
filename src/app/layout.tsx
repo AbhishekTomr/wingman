@@ -16,10 +16,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`antialiased`}>
+      <body className={`antialiased h-full flex flex-col`}>
         <Providers>
           <TopNav />
-          <main className="container mx-auto p-10">{children}</main>
+          <main className="flex-1">{children}</main>
         </Providers>
       </body>
     </html>
