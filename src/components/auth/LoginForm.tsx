@@ -1,7 +1,8 @@
 "use client";
+import { loginSchema, LoginSchema } from "@/lib/schemas/loginSchema";
 import { Button, Card, CardBody, CardHeader, Input } from "@heroui/react";
-import { error } from "console";
-import React, { useEffect } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import React from "react";
 import { useForm } from "react-hook-form";
 
 type Props = {};
@@ -11,9 +12,12 @@ function LoginForm({}: Props) {
     register,
     handleSubmit,
     formState: { errors, isValid },
-  } = useForm();
+  } = useForm<LoginSchema>({
+    resolver: zodResolver(loginSchema),
+    mode: "onTouched",
+  });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: LoginSchema) => {
     console.log("data", data);
   };
 
@@ -31,9 +35,7 @@ function LoginForm({}: Props) {
               type="text"
               label={"Email"}
               variant={"bordered"}
-              {...register("email", {
-                required: "Email is required",
-              })}
+              {...register("email")}
               isInvalid={!!errors.email}
               errorMessage={errors.email?.message as string}
             />
@@ -42,9 +44,7 @@ function LoginForm({}: Props) {
               type="password"
               label={"Password"}
               variant={"bordered"}
-              {...register("password", {
-                required: "Password is required",
-              })}
+              {...register("password")}
               isInvalid={!!errors.password}
               errorMessage={errors.password?.message as string}
             />
@@ -53,7 +53,6 @@ function LoginForm({}: Props) {
               color="secondary"
               fullWidth
               type="submit"
-              // disabled={!formState.isValid}
               isDisabled={!isValid}
             >
               Login
